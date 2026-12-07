@@ -33,7 +33,7 @@ RUTA_NARRATIVA = CARPETA / "narrativa.md"
 # Colores fijos para que cada grupo se vea igual en todos los gráficos
 COLORES = {"Desarrollado": "#1f77b4", "En desarrollo": "#d62728"}
 CATEGORIAS = ["Baja (menos de 60)", "Media (60 a 69)", "Alta (70 a 79)", "Muy alta (80 o más)"]
-COLORES_CAT = ["#c0392b", "#e67e22", "#27ae60", "#1f618d"]
+COLORES_CAT = ["#c6dbef", "#6baed6", "#2171b5", "#08306b"]  # un solo tono (azul claro a oscuro): legible con daltonismo
 
 sns.set_theme(style="whitegrid")
 
@@ -248,15 +248,18 @@ with t3:  # Gráfico 2 de la Tarea 3
                "errores de registro de la fuente.")
 
 with t4:  # Gráfico 1 de la Tarea 3
-    conteo = dff["Categoría"].value_counts().reindex(CATEGORIAS).fillna(0)
+    # Se cuenta cada país una sola vez: su valor en el último año del filtro
+    anio_niv = int(dff["Año"].max())
+    conteo = (dff[dff["Año"] == anio_niv]["Categoría"].value_counts()
+              .reindex(CATEGORIAS).fillna(0))
     fig, ax = plt.subplots(figsize=(10, 4.5))
     ax.bar(conteo.index.astype(str), conteo.values, color=COLORES_CAT)
     total = conteo.sum()
     for i, v in enumerate(conteo.values):
-        ax.annotate(f"{v / total:.0%}", (i, v), ha="center", va="bottom", fontsize=11)
-    ax.set_title("¿Cuántos registros caen en cada nivel de esperanza de vida?")
+        ax.annotate(f"{v / total:.0%}" if total else "", (i, v), ha="center", va="bottom", fontsize=11)
+    ax.set_title(f"¿Cuántos países hay en cada nivel de esperanza de vida? ({anio_niv})")
     ax.set_xlabel("Nivel de esperanza de vida (años)")
-    ax.set_ylabel("Número de registros (país-año)")
+    ax.set_ylabel("Número de países")
     st.pyplot(fig, clear_figure=True)  # libera memoria en cada recarga
 
 with t5:  # Gráfico 8 de la Tarea 3
