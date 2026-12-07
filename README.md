@@ -1,8 +1,8 @@
 # 🌎 ¿De qué depende cuánto vive la gente? — Dashboard de esperanza de vida (OMS, 2000-2015)
 
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](PEGAR_AQUI_URL_STREAMLIT)
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://esperanza-vida-maira.streamlit.app)
 
-**Dashboard publicado:** PEGAR_AQUI_URL_STREAMLIT
+**Dashboard publicado:** https://esperanza-vida-maira.streamlit.app
 
 ## Descripción del proyecto
 
