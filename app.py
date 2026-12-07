@@ -91,12 +91,12 @@ with st.sidebar:
     st.header("🔎 Filtros")
     st.caption("Todo el tablero se actualiza con lo que elijas aquí.")
 
-    estados = st.multiselect(
+    tipo = st.selectbox(
         "Tipo de país",
-        options=list(COLORES),
-        default=list(COLORES),
+        options=["Todos"] + list(COLORES),
         help="La OMS clasifica a cada país como desarrollado o en desarrollo.",
     )
+    estados = list(COLORES) if tipo == "Todos" else [tipo]  # lista de tipos que se muestran
     anio_min, anio_max = int(df["Año"].min()), int(df["Año"].max())
     anios = st.slider("Años", anio_min, anio_max, (anio_min, anio_max))
     esc_max = float(np.ceil(df["Escolaridad"].max()))
