@@ -367,7 +367,7 @@ with n2:
 
 st.markdown(despues)
 
-# Hallazgo en detalle: texto final del ejercicio de IA T4-C (reescrito por la autora)
+# Hallazgo en detalle
 RUTA_HALLAZGO = CARPETA / "hallazgo_estudio.md"
 if RUTA_HALLAZGO.exists():
     with st.container(border=True):
