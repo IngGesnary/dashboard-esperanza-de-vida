@@ -71,7 +71,7 @@ El dashboard no es un análisis nuevo: usa los mismos datos, la misma limpieza (
 
 Este proyecto se hizo con apoyo de **Claude (Anthropic)**, y así está declarado en la Bitácora de IA del notebook de la Tarea 4:
 
-- Claude construyó la base de `app.py` a partir de mi EDA de la Tarea 3, aplicó los cambios que yo decidí aceptar en la revisión del ejercicio T4-B, redactó este README y subió los archivos a este repositorio con mi autorización (por eso aparece como colaborador en los commits).
+- La base inicial de app.py salió del output del prompt específico del ejercicio T4-A (generado por Claude en un chat nuevo); la base se construyo  a partir de mi EDA de la Tarea 3, aplicó los cambios que yo decidí aceptar en la revisión del ejercicio T4-B, redactó este README y subió los archivos a este repositorio con mi autorización (por eso aparece como colaborador en los commits).
 - Yo ejecuté los prompts de los ejercicios de IA, decidí qué sugerencias aceptar, rechazar o adaptar, escribí la narrativa de la sección 4 (`narrativa.md`) y el texto del hallazgo (`hallazgo_estudio.md`), y publiqué el dashboard en Streamlit Community Cloud.
 
 ## Fuente de los datos
